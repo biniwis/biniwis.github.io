@@ -69,7 +69,7 @@ h1,h2,h3,p{margin:0;font-weight:400}a{color:inherit}
    <nav class="shapes" aria-label="Sections">
     <a href="#all-work"><svg style="fill:var(--ink)" viewBox="0 0 100 100" aria-hidden="true"><circle cx="31" cy="31" r="27"/><circle cx="69" cy="31" r="27"/><circle cx="31" cy="69" r="27"/><circle cx="69" cy="69" r="27"/></svg>Work</a>
     <a href="#about"><svg style="fill:#ff4d12" viewBox="0 0 100 100" aria-hidden="true"><path d="M56 4C81 7 99 27 94 54C89 79 69 99 43 94C18 89 1 69 7 43C12 19 31 1 56 4Z"/></svg>About</a>
-    <a href="#resume"><svg style="fill:#ff6fe6" viewBox="0 0 100 100" aria-hidden="true"><path d="M8 96V50A42 42 0 0 1 92 50V96Z"/></svg>Resume</a>
+    <a href="a/doc/Binyamin-Wiseman-CV.pdf" target="_blank" rel="noopener"><svg style="fill:#ff6fe6" viewBox="0 0 100 100" aria-hidden="true"><path d="M8 96V50A42 42 0 0 1 92 50V96Z"/></svg>Resume</a>
     <a href="#contact"><svg style="fill:#10c25a" viewBox="0 0 100 100" aria-hidden="true"><path id="burst"/></svg>Contact</a>
    </nav>
    <p class="r">Tel Aviv<br><span id="clock" class="m">&nbsp;</span></p>
@@ -178,7 +178,8 @@ a.row:hover .im{scale:.97;border-radius:40px}
 .mail{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px}
 .mail a{font-size:clamp(20px,2.2vw,30px);text-decoration:none;border-bottom:2px solid}
 .mail button{font:500 15px Geist,sans-serif;min-height:44px;padding:0 20px;border-radius:99px;border:1.5px solid #fff;background:none;color:inherit;cursor:pointer;transition:background .2s,color .2s}
-.mail button:hover,.mail button:focus-visible{background:#fff;color:var(--ink);outline:none}
+.mail a.mailgo{font:500 15px Geist,sans-serif;min-height:44px;display:inline-flex;align-items:center;padding:0 20px;border-radius:99px;border:1.5px solid #fff;color:inherit}
+.mail a.mailgo:hover,.mail a.mailgo:focus-visible,.mail button:hover,.mail button:focus-visible{background:#fff;color:var(--ink);outline:none}
 .links{display:flex;flex-wrap:wrap;align-items:center;gap:10px 24px;margin-top:22px;font-size:18px}.links a{text-decoration:none;border-bottom:1.5px solid}.links small{font-size:13px;opacity:.75}
 .foot{display:flex;justify-content:space-between;gap:16px;margin-top:clamp(56px,8vw,112px);padding-top:16px;border-top:1px solid;font-size:14px;opacity:.85}
 </style>
@@ -186,8 +187,8 @@ a.row:hover .im{scale:.97;border-radius:40px}
  <div class="say"><canvas class="liq" id="sayGL" aria-hidden="true"></canvas><div class="wrap"><h2 class="se lt" data-lt>Let's talk.</h2></div></div>
  <div class="wrap in">
   <p class="ct">I'm always interested in meeting curious people, discussing ideas and working on interesting products.</p>
-  <div class="mail"><a href="mailto:binyamin927@gmail.com">binyamin927@gmail.com</a><button type="button" id="copy">Copy email</button></div>
-  <div class="links"><a href="https://www.linkedin.com/in/binyamin-wisemon-129a8a248/" target="_blank" rel="noopener">LinkedIn</a><a href="#resume" id="resume">Resume</a><small>Resume link still to be added</small></div>
+  <div class="mail"><a href="mailto:binyamin927@gmail.com">binyamin927@gmail.com</a><button type="button" id="copy">Copy email</button><a class="mailgo" href="mailto:binyamin927@gmail.com?subject=Hi%20Binyamin">Send email</a></div>
+  <div class="links"><a href="https://www.linkedin.com/in/binyamin-wisemon-129a8a248/" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.instagram.com/biniwis/" target="_blank" rel="noopener">Instagram</a><a href="a/doc/Binyamin-Wiseman-CV.pdf" id="resume" target="_blank" rel="noopener">Resume</a></div>
   <div class="foot"><span>© 2026 Binyamin Wiseman</span><a href="#hero">Back to top</a></div>
  </div>
 </section>
