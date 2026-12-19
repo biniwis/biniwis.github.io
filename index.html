@@ -27,7 +27,7 @@ h1,h2,h3,p{margin:0;font-weight:400}a{color:inherit}
 
 <style>
 #hero{position:relative}
-.stage{position:sticky;top:0;height:100svh;min-height:640px;overflow:hidden}
+.stage{position:sticky;top:0;height:100svh;height:100dvh;min-height:640px;overflow:hidden}
 .mo #hero{height:380vh}
 .deck{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;justify-content:center;padding-top:96px;pointer-events:none;visibility:hidden}
 .deck .rec{will-change:translate}
@@ -136,7 +136,7 @@ a.row:hover .im{scale:.97;border-radius:40px}
 @media(max-width:800px){.info .a,.info .b{grid-column:1/-1!important}.info .b{grid-template-columns:1fr}.info .go{grid-column:1;grid-row:auto;margin-top:16px!important;justify-self:start}}
 .rec .back{background:#e9e7e2!important;box-shadow:none!important}
 .deck::after{display:none!important}
-@media(max-width:800px){.deck{padding-top:158px;justify-content:flex-start}.deck .hd{flex-direction:row!important;align-items:baseline!important;margin-bottom:10px}.deck .hd .hint{display:none}.deck .shelf{--h:min(40vh,64vw)}.deck .info{margin-top:18px!important;row-gap:8px}.deck .info h3{font-size:28px!important}.deck .info .d{display:none}.deck .info .l{font-size:16px}.deck .info .go{margin-top:10px!important;min-height:44px}}
+@media(max-width:800px){.deck{padding-top:150px;justify-content:flex-start}.deck .hd{flex-direction:row!important;align-items:baseline!important;margin-bottom:10px}.deck .hd .hint{display:none}.deck .shelf{--h:min(32svh,60vw)}.deck .info{margin-top:18px!important;row-gap:8px}.deck .info h3{font-size:28px!important}.deck .info .d{display:none}.deck .info .l{font-size:16px}.deck .info .k{display:none}.deck .info .go{margin-top:10px!important;min-height:44px}}
 @media(max-width:800px){#work .hd{flex-direction:column;align-items:flex-start!important;gap:6px!important}#work .hd h2{white-space:nowrap}}
 .deck .info{margin-top:clamp(28px,4vh,48px)!important}
 .deck .info h3{font-size:clamp(28px,2.6vw,40px)!important}
