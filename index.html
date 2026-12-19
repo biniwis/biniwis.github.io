@@ -136,6 +136,7 @@ a.row:hover .im{scale:.97;border-radius:40px}
 @media(max-width:800px){.info .a,.info .b{grid-column:1/-1!important}.info .b{grid-template-columns:1fr}.info .go{grid-column:1;grid-row:auto;margin-top:16px!important;justify-self:start}}
 .rec .back{background:#e9e7e2!important;box-shadow:none!important}
 .deck::after{display:none!important}
+@media(max-width:800px){.deck{padding-top:158px;justify-content:flex-start}.deck .hd{flex-direction:row!important;align-items:baseline!important;margin-bottom:10px}.deck .hd .hint{display:none}.deck .shelf{--h:min(40vh,64vw)}.deck .info{margin-top:18px!important;row-gap:8px}.deck .info h3{font-size:28px!important}.deck .info .d{display:none}.deck .info .l{font-size:16px}.deck .info .go{margin-top:10px!important;min-height:44px}}
 @media(max-width:800px){#work .hd{flex-direction:column;align-items:flex-start!important;gap:6px!important}#work .hd h2{white-space:nowrap}}
 .deck .info{margin-top:clamp(28px,4vh,48px)!important}
 .deck .info h3{font-size:clamp(28px,2.6vw,40px)!important}
@@ -796,7 +797,9 @@ function liquid(cv,o){
   const dt=Math.min(.1,(now-(S.last||now))/1000);S.last=now;if(still)S.lv=0;else if(S.vis)S.lv*=Math.exp(-dt*1.3);
   S.sd[0]+=(S.tsd[0]-S.sd[0])*.03;S.sd[1]+=(S.tsd[1]-S.sd[1])*.03;
   gl.uniform1f(U.T,still?20:t+20);gl.uniform2f(U.M,S.mx,S.my);gl.uniform1f(U.MS,S.ms);gl.uniform1f(U.LV,S.lv);if(S.cz)gl.uniform4f(U.CZ,S.cz[0],S.cz[1]+S.czOff*S.dpr,S.czK<.05?0:S.cz[2]*S.czK,S.cz[3]*S.czK);gl.uniform2f(U.SD,S.sd[0],S.sd[1]);gl.drawArrays(gl.TRIANGLES,0,3)};
- host.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();S.tx=(e.clientX-r.left)*S.dpr;S.ty=(e.clientY-r.top)*S.dpr;if(S.mx<-9e3){S.mx=S.tx;S.my=S.ty}S.ms=Math.min(1,S.ms+.06)});
+ host.addEventListener('touchmove',e=>{const t=e.touches[0];if(!t)return;const r=cv.getBoundingClientRect();S.tx=(t.clientX-r.left)*S.dpr;S.ty=(t.clientY-r.top)*S.dpr;if(S.mx<-9e3){S.mx=S.tx;S.my=S.ty}S.ms=Math.min(1,S.ms+.08)},{passive:true});
+  if(matchMedia('(hover: none)').matches){const t0=performance.now()*Math.random();const drift=()=>{if(S.vis){const n=(performance.now()+t0)/1000;S.tx=S.W*(.5+.32*Math.sin(n*.37));S.ty=S.H*(.55+.25*Math.sin(n*.23+1));if(S.mx<-9e3){S.mx=S.tx;S.my=S.ty}S.ms=Math.max(S.ms,.55)}};setInterval(drift,60)}
+  host.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();S.tx=(e.clientX-r.left)*S.dpr;S.ty=(e.clientY-r.top)*S.dpr;if(S.mx<-9e3){S.mx=S.tx;S.my=S.ty}S.ms=Math.min(1,S.ms+.06)});
  let lw=0;new ResizeObserver(()=>{const w=cv.clientWidth+'x'+cv.clientHeight;if(w!==lw){lw=w;S.size()}}).observe(cv);
  new IntersectionObserver(es=>{S.vis=es[0].isIntersecting;if(still)S.draw(performance.now())}).observe(cv);
  host.classList.add('gl');LQ.push(S);return S}
@@ -844,7 +847,7 @@ function scrollFx(){const vh=innerHeight,max=document.documentElement.scrollHeig
 
 /* ---------- home: the waves stay put; scrolling lifts the name away, the shelf rises into the same screen, then the sleeves flip one by one ---------- */
 const stage=hero.querySelector('.stage'),core=hero.querySelector('.core');let deck=null,sIdx=0;
-if(!still&&innerWidth>800){homeV.classList.add('mo');const w=document.getElementById('work');deck=document.createElement('div');deck.className='deck wrap';
+if(!still){homeV.classList.add('mo');const w=document.getElementById('work');deck=document.createElement('div');deck.className='deck wrap';
  deck.append(...w.querySelector('.wrap').children);deck.querySelectorAll('.rv').forEach(e=>e.classList.add('in'));stage.append(deck);w.remove();setTimeout(remask,100)}
 const h1=core.querySelector('h1');h1.innerHTML=[...h1.textContent].map(c=>`<i aria-hidden="true">${c===' '?'&nbsp;':c}</i>`).join('');
 const chars=[...h1.children],hiE=core.querySelector('.hi'),subE=core.querySelector('.sub'),meE=core.querySelector('.me');
