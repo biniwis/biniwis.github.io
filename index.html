@@ -136,7 +136,12 @@ a.row:hover .im{scale:.97;border-radius:40px}
 @media(max-width:800px){.info .a,.info .b{grid-column:1/-1!important}.info .b{grid-template-columns:1fr}.info .go{grid-column:1;grid-row:auto;margin-top:16px!important;justify-self:start}}
 .rec .back{background:#e9e7e2!important;box-shadow:none!important}
 .deck::after{display:none!important}
-@media(max-width:800px){.deck{padding-top:150px;justify-content:flex-start}.deck .hd{flex-direction:row!important;align-items:baseline!important;margin-bottom:10px}.deck .hd .hint{display:none}.deck .shelf{--h:min(32svh,60vw)}.deck .info{margin-top:18px!important;row-gap:8px}.deck .info h3{font-size:28px!important}.deck .info .d{display:none}.deck .info .l{font-size:16px}.deck .info .k{display:none}.deck .info .go{margin-top:10px!important;min-height:44px}}
+.wnav{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:clamp(10px,1.6vh,18px);color:#f6f4f0;font-size:15px;position:relative;z-index:3}
+.wnav button{width:44px;height:44px;border-radius:50%;border:1.5px solid #f6f4f0;background:none;color:#f6f4f0;font-size:18px;cursor:pointer;transition:background .2s,color .2s}
+.wnav button:hover,.wnav button:focus-visible{background:#f6f4f0;color:#0a0a0b;outline:none}
+#wcount{min-width:3.2em;text-align:center;font-variant-numeric:tabular-nums}
+.shelf{touch-action:pan-y}
+@media(max-width:800px){.deck{padding-top:150px;justify-content:flex-start}.deck .hd{flex-direction:row!important;align-items:baseline!important;margin-bottom:10px}.deck .hd .hint{display:none}.deck .shelf{--h:min(32svh,60vw)}.deck .info{margin-top:10px!important;row-gap:8px}.deck .info h3{font-size:28px!important}.deck .info .d{display:none}.deck .info .l{font-size:16px}.deck .info .k{display:none}.deck .info .go{margin-top:10px!important;min-height:44px}}
 @media(max-width:800px){#work .hd{flex-direction:column;align-items:flex-start!important;gap:6px!important}#work .hd h2{white-space:nowrap}}
 .deck .info{margin-top:clamp(28px,4vh,48px)!important}
 .deck .info h3{font-size:clamp(28px,2.6vw,40px)!important}
@@ -146,6 +151,7 @@ a.row:hover .im{scale:.97;border-radius:40px}
 <section id="work"><div class="wrap">
  <div class="hd rv" style="display:flex;justify-content:space-between;align-items:end;gap:16px"><h2>Selected Work</h2><a class="hint" href="#all-work">See everything as a grid →</a></div>
  <div class="shelf rv" id="shelf" role="list"></div>
+ <div class="wnav"><button type="button" id="wprev" aria-label="Previous project">←</button><span id="wcount">1 / 5</span><button type="button" id="wnext" aria-label="Next project">→</button></div>
  <div class="info" id="info" aria-live="polite"></div>
 </div></section>
 
@@ -682,9 +688,10 @@ function ringFx(snap){const W=ring.clientWidth;if(!W)return;const R=W/2/Math.tan
  const near=md(Math.round(rot/TH));if(near!==cur)pick(near);
  ring.style.transform=`translateZ(${-R.toFixed(1)}px) rotateX(-7deg) rotateY(${(-rot).toFixed(2)}deg)`;
  recs.forEach((r,i)=>{const rel=Math.abs(((i*TH-rot)%360+540)%360-180);r.style.transform=`rotateY(${i*TH}deg) translateZ(${R.toFixed(1)}px) translateY(${rise[i].toFixed(1)}px)`;r.style.setProperty('--dk',Math.min(.6,rel/90*.5).toFixed(3));r.style.pointerEvents=rel>100?'none':''})}
-const pick=i=>{if(i===cur)return;cur=i;const p=PR[i];
+const pick=i=>{if(i===cur)return;cur=i;const p=PR[i];const wc=document.getElementById('wcount');if(wc)wc.textContent=(i+1)+' / '+NR;
  info.innerHTML=`<div class="a"><h3>${p.t}</h3>${p.l?`<p class="l">${p.l}</p>`:''}</div><div class="b"><p class="d">${p.d}</p>${p.k?`<p class="k"><span>${p.k}</span><span class="m">${p.y}</span></p>`:''}${p.href?`<a class="go" style="background:${p.bb||p.bg};color:${p.bf||p.fg}" href="${p.href}">View project <span aria-hidden="true">→</span></a>`:''}</div>`};
 const turn=d=>{step+=d;lastIn=-1e9;if(still)ringFx(true)};
+document.getElementById('wprev').onclick=()=>turn(-1);document.getElementById('wnext').onclick=()=>turn(1);
 let dragged=0;
 recs.forEach((r,i)=>{r.addEventListener('click',e=>{if(dragged>6){e.preventDefault();return}if(cur!==i){e.preventDefault();turn(((i-cur+NR*1.5)%NR)-NR/2)}})});
 shelf.addEventListener('keydown',e=>{const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d){e.preventDefault();turn(d)}});
@@ -867,7 +874,7 @@ function homeFx(now){if(!deck)return;const vh=innerHeight,p=-hero.getBoundingCli
  core.style.pointerEvents=a>.3?'none':'';
  if(LH)LH.czK=1-eo(cl(a/.6));
  /* the sleeves rise one after another into the same screen */
- deck.style.visibility=a>.3?'visible':'hidden';
+ {const vis=a>.3;if(vis&&!deck._on){rot=step*TH-210}deck._on=vis;deck.style.visibility=vis?'visible':'hidden'}
  recs.forEach((r,j)=>{const t=eo(cl((a-.35)/.65*1.6-j/NR*.6));rise[j]=(1-t)*vh*.95});
  const dk=eo(cl((a-.3)/.5));dimE.style.opacity=(dk*.94).toFixed(3);stage.classList.toggle('dk',dk>.5);
  const o=cl((a-.82)/.18).toFixed(3);deck.firstElementChild.style.opacity=o;info.style.opacity=o;info.style.translate=`0 ${((1-o)*20).toFixed(1)}px`;
