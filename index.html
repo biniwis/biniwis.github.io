@@ -871,7 +871,7 @@ function homeFx(now){if(!deck)return;const vh=innerHeight,p=-hero.getBoundingCli
  recs.forEach((r,j)=>{const t=eo(cl((a-.35)/.65*1.6-j/NR*.6));rise[j]=(1-t)*vh*.95});
  const dk=eo(cl((a-.3)/.5));dimE.style.opacity=(dk*.94).toFixed(3);stage.classList.toggle('dk',dk>.5);
  const o=cl((a-.82)/.18).toFixed(3);deck.firstElementChild.style.opacity=o;info.style.opacity=o;info.style.translate=`0 ${((1-o)*20).toFixed(1)}px`;
- const f=cl((p-vh*.5)/(vh*2.1)),i=Math.min(NR-1,Math.floor(f*NR));
+ const f=cl((p-vh*.85)/(vh*1.95)),i=a<1?0:Math.min(NR-1,Math.floor(f*NR));
  if(i!==sIdx){turn(i-sIdx);sIdx=i}}
 const dimE=document.getElementById('dim');
 /* a fast flick means "take me past this": skip the rest of the wheel instead of making people scroll through every sleeve */
