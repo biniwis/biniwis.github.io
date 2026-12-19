@@ -302,7 +302,7 @@
   <script>
 (function(){var w=(location.hash||'').slice(1).replace(/[^a-z]/g,'');window._initialTimeOfDay=12;if(w&&w!=='urban')window['_'+w+'World']=true;
 addEventListener('hashchange',function(){location.reload()});
-addEventListener('load',function(){setTimeout(function(){try{window.setCityOverview&&window.setCityOverview(true)}catch(e){}},1200);setTimeout(function(){var c=document.querySelector('canvas');if(c)c.dispatchEvent(new WheelEvent('wheel',{deltaY:110,bubbles:true,cancelable:true,clientX:innerWidth/2,clientY:innerHeight/2}))},2000)});})();
+document.documentElement.style.cssText+=';opacity:0;transition:opacity .6s ease';addEventListener('load',function(){var go=function(w){try{window.setCityOverview&&window.setCityOverview(true)}catch(e){}if(!w)return;var c=document.querySelector('canvas');if(c)c.dispatchEvent(new WheelEvent('wheel',{deltaY:110,bubbles:true,cancelable:true,clientX:innerWidth/2,clientY:innerHeight/2}))};setTimeout(function(){go(0)},150);setTimeout(function(){go(1)},450);setTimeout(function(){document.documentElement.style.opacity=1},1500)});})();
 </script>
 <script src="diorama_three.min.js"></script>
   <script>
