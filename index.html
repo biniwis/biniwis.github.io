@@ -849,8 +849,8 @@ function scrollFx(){const vh=innerHeight,max=document.documentElement.scrollHeig
 const stage=hero.querySelector('.stage'),core=hero.querySelector('.core');let deck=null,sIdx=0;
 if(!still){homeV.classList.add('mo');const w=document.getElementById('work');deck=document.createElement('div');deck.className='deck wrap';
  deck.append(...w.querySelector('.wrap').children);deck.querySelectorAll('.rv').forEach(e=>e.classList.add('in'));stage.append(deck);w.remove();setTimeout(remask,100)}
-const h1=core.querySelector('h1');h1.innerHTML=[...h1.textContent].map(c=>`<i aria-hidden="true">${c===' '?'&nbsp;':c}</i>`).join('');
-const chars=[...h1.children],hiE=core.querySelector('.hi'),subE=core.querySelector('.sub'),meE=core.querySelector('.me');
+const h1=core.querySelector('h1');h1.innerHTML=[...h1.textContent].map(c=>c===' '?'<i aria-hidden="true">&nbsp;</i><wbr>':`<i aria-hidden="true">${c}</i>`).join('');
+const chars=[...h1.querySelectorAll('i')],hiE=core.querySelector('.hi'),subE=core.querySelector('.sub'),meE=core.querySelector('.me');
 const eo=t=>1-(1-t)*(1-t)*(1-t),ei=t=>t*t*t;
 /* "Hi, I'm" sits centred over the W of Wisemon */
 const placeHi=()=>{const W=chars.find(c=>c.textContent==='W');if(!W)return;hiE.style.position='relative';hiE.style.left='0px';
